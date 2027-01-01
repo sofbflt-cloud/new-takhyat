@@ -64,12 +64,13 @@ async function start() {
     return;
   }
 
-  const root = document.querySelector('#ui .phone') ||
-    document.querySelector('#ui .istouch') ||
-    document.querySelector('#ui > div');
+  const uiRoot = document.getElementById('ui');
+  const root = uiRoot && (uiRoot.classList.contains('phone') || uiRoot.classList.contains('istouch'))
+    ? uiRoot
+    : uiRoot?.querySelector('.phone, .istouch') || uiRoot;
   if (!root) return;
 
-  root.classList.add('tm-mobile-ready');
+  root.classList.add('phone', 'istouch', 'tm-mobile-ready');
   const settings = readSettings();
   root.style.setProperty('--tm-control-scale', String(settings.scale));
   root.style.setProperty('--tm-control-opacity', String(settings.opacity));
