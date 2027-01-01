@@ -71,3 +71,12 @@ Do not count an item as added merely because a GLB file exists. A driveable vehi
 10. GPS, cloud save and final mobile controls/performance polish.
 
 The exact order may change after profiling reveals hard dependencies, but a feature must not bypass its prerequisites.
+
+
+## Implemented in the Android foundation
+
+| Feature | Implementation | Validation |
+|---|---|---|
+| #25 Customizable mobile controls | Added `mobile/extensions/mobile-runtime.js` and CSS. Supports button position drag, scale, opacity and local persistence without editing the upstream bundle. | CI packaging/build must pass; physical-device pointer and restart tests remain pending. |
+
+All other feature rows remain planned until their code and acceptance tests are implemented. Existing vehicle assets are not counted as new driveable cars without player-garage integration.
