@@ -77,6 +77,6 @@ The exact order may change after profiling reveals hard dependencies, but a feat
 
 | Feature | Implementation | Validation |
 |---|---|---|
-| #25 Customizable mobile controls | Added `mobile/extensions/mobile-runtime.js` and CSS. Supports button position drag, scale, opacity and local persistence without editing the upstream bundle. | CI packaging/build must pass; physical-device pointer and restart tests remain pending. |
+| #25 Customizable mobile controls | Added `mobile/extensions/mobile-runtime.js`, CSS and a settings model. Supports wheel/button position drag, scale, opacity and local persistence without editing the upstream bundle. | Asset audit, seven settings tests, Capacitor sync and APK build passed; physical-device interaction/restart tests remain pending. |
 
 All other feature rows remain planned until their code and acceptance tests are implemented. Existing vehicle assets are not counted as new driveable cars without player-garage integration.
