@@ -1,29 +1,36 @@
 # TEKHYAT N11 — Android target
 
-This is a Capacitor Android shell around the authorized local web-game runtime.
+This directory builds the Android application around a locally bundled copy of the authorized web game.
 
 ## Requirements
 
 - Node.js 24
-- Android Studio 2026.1.4 or newer
-- Android SDK Platform 37.0
 - JDK 21
+- Android SDK Platform 37.0 and Build Tools 37.0.0
+- Capacitor 9.x
 
-## Local build
+## Build locally
 
 From this directory:
 
-    npm install
-    npx cap add android
-    node scripts/prepare-android.mjs
-    npx cap sync android
-    cd android
-    ./gradlew assembleDebug
+```bash
+npm install
+npm run mobile:prepare
+npx cap add android
+node scripts/prepare-android.mjs
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
 
-The web runtime is loaded from ../upstream/Tekhyat/game. Keep the game local to the APK; do not switch to a remote hosted URL for production packaging.
+The `mobile:prepare` script copies `../upstream/Tekhyat/game` into the ignored `www/` build directory and injects the maintained Android extension from `extensions/`. The imported source tree remains unchanged.
 
-The generated android/ directory is ignored because it is reproducible from this configuration. CI generates it, builds the debug APK, and publishes the APK as a workflow artifact.
+## Mobile extension
 
-## Important
+On Android touch devices, the game adds an Arabic control-customization panel. The player can resize and adjust the opacity of the accelerator, brake, horn, light, handbrake and turn controls; controls can be dragged into a preferred position. The values persist in WebView local storage.
 
-This first Android target is a packaging/compatibility baseline, not proof that all gameplay works on every Android device. WebGL, audio unlock, Draco decoding, background/resume behavior, controls and save persistence must pass the physical-device checklist before release.
+The original steering and game input handlers are reused. The extension does not create a second driving-input or physics loop.
+
+## QA boundary
+
+A successful Gradle build confirms packaging only. WebGL rendering, actual touch interaction, audio, local saves and lifecycle behavior still require physical-device validation before production release.
