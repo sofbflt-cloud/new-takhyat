@@ -1,0 +1,104 @@
+name: Android debug build
+
+on:
+  push:
+    branches:
+      - main
+      - work/**
+      - feature/**
+    paths:
+      - mobile/**
+      - upstream/Tekhyat/game/**
+      - .github/workflows/android-build.yml
+  pull_request:
+    paths:
+      - mobile/**
+      - upstream/Tekhyat/game/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build TEKHYAT Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Verify imported web runtime
+        run: node mobile/scripts/validate-upstream.mjs upstream/Tekhyat/game
+
+      - name: Audit imported maps and 3D models
+        run: node mobile/scripts/audit-game-assets.mjs upstream/Tekhyat/game
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android SDK 37
+        run: sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+
+      - name: Install Capacitor dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Validate mobile extension and run unit tests
+        working-directory: mobile
+        run: |
+          node --check extensions/mobile-runtime.js
+          node --check extensions/control-settings.mjs
+          node --check scripts/prepare-web-assets.mjs
+          node --check scripts/prepare-android.mjs
+          npm test
+
+      - name: Prepare isolated mobile web bundle
+        working-directory: mobile
+        run: node scripts/prepare-web-assets.mjs
+
+      - name: Generate and sync Android project
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          npx cap add android
+          node scripts/prepare-android.mjs
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: tekhyat-android-debug
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload diagnostics if build fails
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tekhyat-android-build-diagnostics
+          path: |
+            mobile/android/build/reports/
+            mobile/android/app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7

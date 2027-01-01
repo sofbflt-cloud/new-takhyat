@@ -1,0 +1,91 @@
+#ui .tm-open,
+#ui .tm-panel {
+  font-family: inherit;
+  color: #f6efe2;
+  z-index: 99999;
+  -webkit-tap-highlight-color: transparent;
+}
+#ui .tm-open {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  border: 1px solid #e9b44c88;
+  border-radius: 12px;
+  background: #101820e8;
+  color: #f6d78e;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 22px #0008;
+}
+#ui .tm-panel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  width: min(290px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid #e9b44c77;
+  border-radius: 16px;
+  background: #101820f5;
+  box-shadow: 0 12px 34px #000b;
+  display: grid;
+  gap: 10px;
+  direction: rtl;
+  text-align: right;
+}
+#ui .tm-panel[hidden] { display: none; }
+#ui .tm-panel strong { color: #f6d78e; font-size: 15px; }
+#ui .tm-panel p { margin: 0; color: #cbd1d5; font-size: 12px; line-height: 1.5; }
+#ui .tm-row { display: flex; gap: 8px; }
+#ui .tm-panel button {
+  min-height: 38px;
+  flex: 1;
+  border: 1px solid #ffffff2b;
+  border-radius: 10px;
+  background: #202c35;
+  color: #f6efe2;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 9px;
+}
+#ui .tm-panel .tm-primary,
+#ui .tm-panel .tm-close {
+  background: #a97c2a;
+  color: #15120b;
+  border-color: #e9b44c;
+}
+#ui .tm-panel .tm-close { width: 100%; }
+
+#ui.phone .whl, #ui .phone .whl,
+#ui.phone .gas, #ui .phone .gas,
+#ui.phone .brk, #ui .phone .brk,
+#ui.phone .hrn, #ui .phone .hrn,
+#ui.phone .lgt, #ui .phone .lgt,
+#ui.phone .hnd, #ui .phone .hnd,
+#ui.phone .tun, #ui .phone .tun {
+  translate: var(--tm-x, 0px) var(--tm-y, 0px);
+  scale: var(--tm-control-scale, 1);
+  opacity: var(--tm-control-opacity, 1);
+}
+
+#ui.phone.tm-editing .whl, #ui .phone.tm-editing .whl,
+#ui.phone.tm-editing .gas, #ui .phone.tm-editing .gas,
+#ui.phone.tm-editing .brk, #ui .phone.tm-editing .brk,
+#ui.phone.tm-editing .hrn, #ui .phone.tm-editing .hrn,
+#ui.phone.tm-editing .lgt, #ui .phone.tm-editing .lgt,
+#ui.phone.tm-editing .hnd, #ui .phone.tm-editing .hnd,
+#ui.phone.tm-editing .tun, #ui .phone.tm-editing .tun {
+  outline: 2px dashed #f6d78e;
+  outline-offset: 3px;
+  filter: saturate(.6);
+}
+
+#ui.phone .steer, #ui .phone .steer {
+  left: env(safe-area-inset-left, 0px);
+}
+#ui.phone .gas, #ui .phone .gas {
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}
+#ui.phone .brk, #ui .phone .brk {
+  right: calc(100px + env(safe-area-inset-right, 0px));
+}

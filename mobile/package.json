@@ -1,0 +1,22 @@
+{
+  "name": "tekhyat-mobile",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Android application wrapper and mobile extension layer for TEKHYAT N11",
+  "type": "module",
+  "scripts": {
+    "mobile:prepare": "node scripts/prepare-web-assets.mjs",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:build:debug": "cd android && ./gradlew --no-daemon assembleDebug",
+    "test": "node --test tests/*.test.mjs",
+    "assets:audit": "node scripts/audit-game-assets.mjs ../upstream/Tekhyat/game"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}

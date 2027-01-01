@@ -1,0 +1,123 @@
+name: Import authorized Tekhyat source and build Android
+
+on:
+  push:
+    branches:
+      - work/mobile-foundation
+    paths:
+      - .github/workflows/import-authorized-source.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tekhyat-source-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-build:
+    name: Import source and build Android debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout target repository
+        uses: actions/checkout@v7
+        with:
+          ref: work/mobile-foundation
+          path: repo
+          fetch-depth: 0
+
+      - name: Checkout authorized upstream source
+        uses: actions/checkout@v7
+        with:
+          repository: ayoublaub120-cpu/Tekhyat
+          ref: main
+          path: upstream_source
+          fetch-depth: 1
+
+      - name: Validate upstream game files
+        run: node repo/mobile/scripts/validate-upstream.mjs upstream_source/game
+
+      - name: Copy the original source without changing it
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p repo/upstream/Tekhyat
+          rsync -a --delete --exclude='.git' upstream_source/ repo/upstream/Tekhyat/
+          SOURCE_SHA="$(git -C upstream_source rev-parse HEAD)"
+          SOURCE_DATE="$(git -C upstream_source show -s --format=%cI HEAD)"
+          {
+            echo
+            echo "## Imported snapshot"
+            echo
+            echo "- Commit: $SOURCE_SHA"
+            echo "- Commit date: $SOURCE_DATE"
+            echo "- Workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } >> repo/docs/UPSTREAM_IMPORT.md
+          git -C repo config user.name "github-actions[bot]"
+          git -C repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C repo add upstream/Tekhyat docs/UPSTREAM_IMPORT.md
+          if ! git -C repo diff --cached --quiet; then
+            git -C repo commit -m "chore: import authorized Tekhyat source snapshot"
+            git -C repo push origin HEAD:work/mobile-foundation
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: repo/mobile/package.json
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
+
+      - name: Install Android SDK 37
+        run: sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+
+      - name: Install Capacitor dependencies
+        working-directory: repo/mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Generate and sync Android project
+        working-directory: repo/mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx cap add android
+          node scripts/prepare-android.mjs
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: repo/mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: tekhyat-android-debug
+          path: repo/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Gradle diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tekhyat-android-build-diagnostics
+          path: |
+            repo/mobile/android/build/reports/
+            repo/mobile/android/app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 7

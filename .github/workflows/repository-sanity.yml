@@ -1,0 +1,44 @@
+name: Repository sanity
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "work/**"
+      - "feature/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sanity:
+    name: Documentation and diff checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check whitespace errors
+        run: git diff --check
+
+      - name: Verify project documentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            "README.md"
+            "AGENTS.md"
+            "docs/BASELINE_AUDIT.md"
+            "docs/IMPLEMENTATION_ALGORITHM.md"
+            "docs/FEATURE_BACKLOG.md"
+            "docs/ANDROID_BUILD_PLAN.md"
+            "docs/AI_AGENT_BRIEF.md"
+            "docs/ASSET_INTAKE.md"
+            "docs/QA_LOG.md"
+          )
+          for file in "${required[@]}"; do
+            test -s "$file" || { echo "Missing required file: $file"; exit 1; }
+          done
+          echo "Project documentation is present."
