@@ -48,7 +48,7 @@ jobs:
           packages: ''
 
       - name: Install Android SDK 37
-        run: sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+        run: sdkmanager --install "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
 
       - name: Install Capacitor dependencies
         working-directory: mobile
