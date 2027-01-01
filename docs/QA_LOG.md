@@ -63,3 +63,40 @@
 - [ ] physical-device acceptance passes
 - [ ] production release approved
 
+
+
+## 2027-01-01 — Android build with mobile control customization
+
+**Source / commit**
+- Source snapshot: `2ae2d09eaf50fd12038c9603f47560912f8853f2`
+- Build commit: `52ca41b1e97cbcdcf50d16ccb2e6b58ac36cc90c`
+- Workflow run: https://github.com/sofbflt-cloud/new-takhyat/actions/runs/53194076585
+- Artifact ID: `18423441401`
+- Artifact: `tekhyat-android-debug`
+
+**Additional CI checks**
+- Map JSON / BIN pair and terrain payload audit: PASS
+- GLB 2.0 header and declared file length audit: PASS
+- Mobile runtime/settings JavaScript syntax checks: PASS
+- Control settings unit tests: PASS (7 tests)
+- Isolated web bundle preparation: PASS
+- Capacitor sync: PASS
+- Gradle Debug APK build: PASS
+- Artifact upload and ZIP integrity: PASS
+- APK ZIP integrity: PASS
+- Presence of `mobile-runtime.js`, `mobile-runtime.css` and `control-settings.mjs` inside APK: PASS
+- Physical Android installation and gameplay: NOT TESTED
+
+**APK**
+- Local file: `TEKHYAT-Mobile-final-debug.apk`
+- Size: 51,597,260 bytes
+- SHA-256: `40c4633e1a54ddc0a803f08f4f2d9b48f7d742ed5f2fd5d9ee066ea223cbe804`
+
+**Implemented mobile control layer**
+- Settings are normalized and bounded before use.
+- Player can scale and change opacity of the wheel, accelerator, brake, horn, lights, handbrake and turn controls.
+- Player can drag supported controls and persist positions in WebView local storage.
+- The upstream minified game files remain unchanged; the extension is injected only into the generated Android web bundle.
+
+**Acceptance boundary**
+- This remains a debug build. Device-level rendering, touch response, audio, local saves after process restart, background/resume and frame pacing still need manual verification on target Android hardware.
