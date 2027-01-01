@@ -1,53 +1,65 @@
 # QA execution log
 
-## Current baseline
-
-- [ ] Source permission confirmed.
-- [ ] Authorized source snapshot imported.
-- [ ] Reproducible web build established.
-- [ ] Android debug build established.
-- [ ] Physical-device smoke test completed.
-
-No APK has been built or tested as part of the initial documentation setup.
-
-## Entry template
-
-Copy this section for every candidate build.
-
-### YYYY-MM-DD — branch / commit
+## 2027-01-01 — Android debug baseline
 
 **Environment**
-- OS:
-- Node:
-- JDK:
-- Android Gradle Plugin / Gradle:
-- Device and Android version:
+- CI: GitHub Actions / Ubuntu latest runner
+- Node.js: 24
+- JDK: 21
+- Android SDK Platform: android-37.0
+- Capacitor: 9.x
+- Device: no physical device used for this build
 
-**Commands**
-```text
-# exact commands run
-```
+**Source**
+- Repository: https://github.com/ayoublaub120-cpu/Tekhyat
+- Source commit: `2ae2d09eaf50fd12038c9603f47560912f8853f2`
+- Target branch: `work/mobile-foundation`
+- Build commit: `2e0beac1feedc363e8c8529e5df8bfafa63d4289`
+
+**Commands / workflow**
+- `node mobile/scripts/validate-upstream.mjs upstream/Tekhyat/game`
+- `npm install --no-audit --no-fund`
+- `npx cap add android`
+- `node scripts/prepare-android.mjs`
+- `npx cap sync android`
+- `./gradlew --no-daemon --stacktrace assembleDebug`
 
 **Results**
-- Web build:
-- Android build:
-- Install / launch:
-- WebGL / rendering:
-- Touch controls:
-- Audio:
-- Local save / reload:
-- Background / resume:
-- Memory / frame pacing:
+- Source/game entry validation: PASS
+- Referenced entry assets: PASS
+- Required map JSON parse: PASS
+- Android SDK setup: PASS
+- Capacitor dependency install: PASS
+- Android project generation/sync: PASS
+- Gradle debug APK build: PASS
+- Artifact upload: PASS
+- APK archive integrity (`unzip -t`): PASS
+- Install / launch on physical Android: NOT TESTED
+- WebGL rendering on physical Android: NOT TESTED
+- Touch input on physical Android: NOT TESTED
+- Audio on physical Android: NOT TESTED
+- Local save / restart: NOT TESTED
+- Background / resume: NOT TESTED
+- Memory / frame pacing: NOT TESTED
 
-**Artifacts**
-- APK path:
-- SHA-256:
-- GitHub Actions run:
+**Artifact**
+- GitHub Actions run: https://github.com/sofbflt-cloud/new-takhyat/actions/runs/53192606833
+- Artifact: `tekhyat-android-debug`
+- Artifact ID: `18422262585`
+- APK file: `app-debug.apk`
+- APK size: 51,592,340 bytes
+- SHA-256: `3ef664b39f7f06d346f02e6756b67e24c7f7852f99bc8e0c9726a6ac7bf05992`
+- Local copied file: `TEKHYAT-Mobile-debug.apk`
 
-**Known defects**
-- 
+**Known limitations**
+- Debug APK is not a signed production release.
+- Physical-device compatibility has not been demonstrated.
+- Existing minified bundle is still the main game runtime; maintainable extension points must be validated before adding gameplay systems.
+- Third-party model/audio/font licenses and attributions must remain intact and be reviewed for the intended distribution scope.
+- The 27 feature groups and additional player-car integrations remain backlog items unless a later QA entry records their implementation.
 
 **Decision**
-- [ ] pass
-- [ ] pass with limitations
-- [ ] fail — block next phase
+- [x] baseline Android build passes
+- [ ] physical-device acceptance passes
+- [ ] production release approved
+
