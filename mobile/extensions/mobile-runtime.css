@@ -49,8 +49,14 @@
   padding: 7px 9px;
 }
 #ui .tm-panel .tm-primary,
-#ui .tm-panel .tm-close { background: #a97c2a; color: #15120b; border-color: #e9b44c; }
+#ui .tm-panel .tm-close {
+  background: #a97c2a;
+  color: #15120b;
+  border-color: #e9b44c;
+}
 #ui .tm-panel .tm-close { width: 100%; }
+
+#ui.phone .whl, #ui .phone .whl,
 #ui.phone .gas, #ui .phone .gas,
 #ui.phone .brk, #ui .phone .brk,
 #ui.phone .hrn, #ui .phone .hrn,
@@ -61,18 +67,25 @@
   scale: var(--tm-control-scale, 1);
   opacity: var(--tm-control-opacity, 1);
 }
-#ui.phone.tm-editing, #ui .phone.tm-editing .gas,
-#ui.phone.tm-editing, #ui .phone.tm-editing .brk,
-#ui.phone.tm-editing, #ui .phone.tm-editing .hrn,
-#ui.phone.tm-editing, #ui .phone.tm-editing .lgt,
-#ui.phone.tm-editing, #ui .phone.tm-editing .hnd,
-#ui.phone.tm-editing, #ui .phone.tm-editing .tun {
+
+#ui.phone.tm-editing .whl, #ui .phone.tm-editing .whl,
+#ui.phone.tm-editing .gas, #ui .phone.tm-editing .gas,
+#ui.phone.tm-editing .brk, #ui .phone.tm-editing .brk,
+#ui.phone.tm-editing .hrn, #ui .phone.tm-editing .hrn,
+#ui.phone.tm-editing .lgt, #ui .phone.tm-editing .lgt,
+#ui.phone.tm-editing .hnd, #ui .phone.tm-editing .hnd,
+#ui.phone.tm-editing .tun, #ui .phone.tm-editing .tun {
   outline: 2px dashed #f6d78e;
   outline-offset: 3px;
   filter: saturate(.6);
 }
+
 #ui.phone .steer, #ui .phone .steer {
   left: env(safe-area-inset-left, 0px);
 }
-#ui.phone .gas, #ui .phone .gas { right: calc(14px + env(safe-area-inset-right, 0px)); }
-#ui.phone .brk, #ui .phone .brk { right: calc(100px + env(safe-area-inset-right, 0px)); }
+#ui.phone .gas, #ui .phone .gas {
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}
+#ui.phone .brk, #ui .phone .brk {
+  right: calc(100px + env(safe-area-inset-right, 0px));
+}

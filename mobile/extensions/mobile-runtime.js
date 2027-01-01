@@ -1,5 +1,5 @@
 const STORAGE_KEY = 'tekhyat.mobile.controls.v1';
-const CONTROL_SELECTORS = ['.gas', '.brk', '.hrn', '.lgt', '.hnd', '.tun'];
+const CONTROL_SELECTORS = ['.whl', '.gas', '.brk', '.hrn', '.lgt', '.hnd', '.tun'];
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
 
 function readSettings() {
