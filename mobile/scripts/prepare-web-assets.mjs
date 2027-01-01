@@ -12,6 +12,7 @@ await cp(source, output, { recursive: true });
 await mkdir(path.join(output, 'extensions'), { recursive: true });
 await cp(path.join(extensions, 'mobile-runtime.js'), path.join(output, 'extensions/mobile-runtime.js'));
 await cp(path.join(extensions, 'mobile-runtime.css'), path.join(output, 'extensions/mobile-runtime.css'));
+await cp(path.join(extensions, 'control-settings.mjs'), path.join(output, 'extensions/control-settings.mjs'));
 
 const indexPath = path.join(output, 'index.html');
 let html = await readFile(indexPath, 'utf8');

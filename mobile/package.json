@@ -8,7 +8,9 @@
     "mobile:prepare": "node scripts/prepare-web-assets.mjs",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
-    "android:build:debug": "cd android && ./gradlew --no-daemon assembleDebug"
+    "android:build:debug": "cd android && ./gradlew --no-daemon assembleDebug",
+    "test": "node --test tests/*.test.mjs",
+    "assets:audit": "node scripts/audit-game-assets.mjs ../upstream/Tekhyat/game"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",

@@ -57,12 +57,14 @@ jobs:
         working-directory: mobile
         run: npm install --no-audit --no-fund
 
-      - name: Validate mobile extension JavaScript
+      - name: Validate mobile extension and run unit tests
         working-directory: mobile
         run: |
           node --check extensions/mobile-runtime.js
+          node --check extensions/control-settings.mjs
           node --check scripts/prepare-web-assets.mjs
           node --check scripts/prepare-android.mjs
+          npm test
 
       - name: Prepare isolated mobile web bundle
         working-directory: mobile

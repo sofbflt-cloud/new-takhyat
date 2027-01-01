@@ -1,17 +1,17 @@
-const STORAGE_KEY = 'tekhyat.mobile.controls.v1';
-const CONTROL_SELECTORS = ['.whl', '.gas', '.brk', '.hrn', '.lgt', '.hnd', '.tun'];
-const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+import {
+  CONTROL_KEYS,
+  STORAGE_KEY,
+  clamp,
+  normalizeControlSettings
+} from './control-settings.mjs';
+
+const CONTROL_SELECTORS = CONTROL_KEYS.map(key => '.' + key);
 
 function readSettings() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    return {
-      scale: clamp(Number(parsed.scale) || 1, 0.75, 1.4),
-      opacity: clamp(Number(parsed.opacity) || 1, 0.45, 1),
-      positions: parsed.positions && typeof parsed.positions === 'object' ? parsed.positions : {}
-    };
+    return normalizeControlSettings(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
   } catch {
-    return { scale: 1, opacity: 1, positions: {} };
+    return normalizeControlSettings();
   }
 }
 
