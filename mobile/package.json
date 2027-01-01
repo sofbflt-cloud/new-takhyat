@@ -1,10 +1,11 @@
 {
   "name": "tekhyat-mobile",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Android application wrapper for the authorized TEKHYAT N11 web game",
+  "description": "Android application wrapper and mobile extension layer for TEKHYAT N11",
   "type": "module",
   "scripts": {
+    "mobile:prepare": "node scripts/prepare-web-assets.mjs",
     "android:add": "cap add android",
     "android:sync": "cap sync android",
     "android:build:debug": "cd android && ./gradlew --no-daemon assembleDebug"

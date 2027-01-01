@@ -54,6 +54,10 @@ jobs:
         working-directory: mobile
         run: npm install --no-audit --no-fund
 
+      - name: Prepare isolated mobile web bundle
+        working-directory: mobile
+        run: node scripts/prepare-web-assets.mjs
+
       - name: Generate and sync Android project
         working-directory: mobile
         run: |

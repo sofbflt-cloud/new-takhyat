@@ -1,7 +1,7 @@
 {
   "appId": "com.sofbflt.tekhyat",
   "appName": "TEKHYAT N11",
-  "webDir": "../upstream/Tekhyat/game",
+  "webDir": "www",
   "backgroundColor": "#10181f",
   "android": {
     "path": "android",
