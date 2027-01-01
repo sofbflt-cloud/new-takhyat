@@ -6,7 +6,7 @@ This is a Capacitor Android shell around the authorized local web-game runtime.
 
 - Node.js 24
 - Android Studio 2026.1.4 or newer
-- Android SDK Platform 37
+- Android SDK Platform 37.0
 - JDK 21
 
 ## Local build
