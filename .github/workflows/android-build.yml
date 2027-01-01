@@ -31,6 +31,9 @@ jobs:
       - name: Verify imported web runtime
         run: node mobile/scripts/validate-upstream.mjs upstream/Tekhyat/game
 
+      - name: Audit imported maps and 3D models
+        run: node mobile/scripts/audit-game-assets.mjs upstream/Tekhyat/game
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
